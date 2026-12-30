@@ -1,0 +1,19 @@
+{
+  "name": "today-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "login": "wrangler login",
+    "kv": "wrangler kv namespace create today-data",
+    "setup": "node setup.cjs",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@block65/webcrypto-web-push": "^2.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.1"
+  },
+  "license": "MIT"
+}

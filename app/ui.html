@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Today</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<style>
+:root{--bg:#edf1f5;--surface:#fff;--ink:#101b2b;--muted:#5d6b7e;--line:#d5dde7;--accent:#2540d9;--accent-ink:#fff;--ok:#148a4f;--warn:#b36b00;
+--sans:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--disp:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1420;--surface:#152033;--ink:#e8eef7;--muted:#93a3b9;--line:#25344b;--accent:#7a93ff;--accent-ink:#0b1030;--ok:#4fcf8c;--warn:#f0a73a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 var(--sans);color:var(--ink)}
+button,input,select{font:inherit;color:inherit}
+input,select{padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{border:0;border-radius:999px;padding:9px 16px;background:var(--accent);color:var(--accent-ink);font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.pill{border:1.5px solid var(--ok);color:var(--ok);background:transparent;border-radius:999px;padding:5px 14px;font-weight:600;cursor:pointer}
+.pill:hover{background:var(--ok);color:#fff}
+.x{border:0;background:none;color:var(--muted);font-size:1.3rem;cursor:pointer;padding:0 6px}
+.muted,em{color:var(--muted);font-style:normal}
+body.card{padding:10px;background:transparent;overflow:hidden}
+body.full{background:var(--bg)}
+body.card #full,body.full #card{display:none}
+#card{background:var(--surface);border-radius:14px;box-shadow:0 8px 24px rgba(16,27,43,.38);overflow:hidden}
+.bh{background:var(--accent);color:var(--accent-ink);padding:14px 16px 12px;display:flex;justify-content:space-between;gap:10px;-webkit-app-region:drag}
+.bh h3{font:700 1.25rem/1.15 var(--disp);margin:0}
+.bh p{margin:2px 0 0;font-size:.92rem;opacity:.9}
+.bx{border:0;background:rgba(255,255,255,.2);color:inherit;width:30px;height:30px;border-radius:50%;font-size:1.1rem;cursor:pointer;flex:none;-webkit-app-region:no-drag}
+.bb{padding:6px 16px 10px;max-height:50vh;overflow:auto}
+.bt{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.bt span{flex:1;word-break:break-word}.dn{text-decoration:line-through;color:var(--muted)}
+.bempty{color:var(--muted);padding:12px 0}
+.add{display:flex;gap:8px}.add input{flex:1;min-width:0}
+#card .add{padding:0 16px 14px}#card select{max-width:112px;padding:9px 6px}
+.bf{padding:0 16px 16px}
+#full{max-width:520px;margin:0 auto;padding:26px 20px 60px}
+#full h1{font:700 2.1rem/1.1 var(--disp);margin:0 0 4px}#full h2{font:700 1.2rem var(--disp);margin:34px 0 12px;padding-top:16px;border-top:2px solid var(--ink)}
+#full h4{margin:20px 0 0;color:var(--muted)}#full .add{margin:16px 0 8px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}.row label{min-width:190px;color:var(--muted)}
+</style></head>
+<body>
+<div id="card">
+  <div class="bh"><div><h3 id="ct"></h3><p id="cs"></p></div><button class="bx" id="cx" aria-label="Close">×</button></div>
+  <div class="bb" id="cl"></div>
+  <div class="add"><input id="ci" placeholder="Add a task" maxlength="120" autocomplete="off" aria-label="Add a task"><select class="day" aria-label="For which day"><option value="today">Today</option><option value="tomorrow">Tomorrow</option></select><button class="btn" id="ca">Add</button></div>
+  <div class="bf"><button class="pill" id="cf">Open full list</button></div>
+</div>
+<div id="full">
+  <h1 id="fd"></h1><p class="muted" id="fc"></p>
+  <div class="add"><input id="fi" placeholder="Add a task" maxlength="120" autocomplete="off" aria-label="New task"><select class="day" aria-label="For which day"><option value="today">Today</option><option value="tomorrow">Tomorrow</option></select><button class="btn" id="fa">Add task</button></div>
+  <div id="fl"></div><div id="fl2"></div><div id="fl3"></div>
+  <h2>Reminder settings</h2>
+  <div class="row"><label for="s-interval">Remind me every</label><select id="s-interval"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option></select></div>
+  <div class="row"><label>Ask for new work at</label><input type="time" class="slot" id="s-slot0"><input type="time" class="slot" id="s-slot1"><input type="time" class="slot" id="s-slot2"></div>
+  <div class="row"><label for="s-day">Ask for today’s work from</label><input type="time" id="s-day"></div>
+  <div class="row"><label for="s-night">Ask for tomorrow’s plan from</label><input type="time" id="s-night"></div>
+  <div class="row"><label for="s-ask">If nothing is added, ask every</label><select id="s-ask"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option></select></div>
+  <div class="row"><label><input type="checkbox" id="s-auto"> Start with Windows</label><button class="btn ghost" id="test">Send a test reminder</button></div>
+  <h2>Phone sync</h2>
+  <div class="row"><label for="y-url">Server address</label><input id="y-url" size="30" placeholder="https://today.YOURNAME.workers.dev"></div>
+  <div class="row"><label for="y-key">Access key</label><input id="y-key" type="password" size="30" placeholder="Paste your access key"></div>
+  <div class="row"><button class="btn" id="y-go">Connect</button><span class="muted" id="y-msg"></span></div>
+</div>
+<script src="ui.js"></script>
+</body></html>

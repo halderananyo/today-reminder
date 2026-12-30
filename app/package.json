@@ -1,0 +1,35 @@
+{
+  "name": "today-app",
+  "version": "1.0.1",
+  "description": "Today: task reminder card for Windows",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.todayapp.reminder",
+    "productName": "Today",
+    "files": [
+      "main.js",
+      "preload.js",
+      "ui.html",
+      "ui.js",
+      "icon.png"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.png",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": true,
+      "runAfterFinish": true
+    }
+  },
+  "license": "MIT"
+}
